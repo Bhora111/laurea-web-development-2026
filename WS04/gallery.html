@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WS04 – Gallery</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- HEADER: site-style header -->
+    <header class="site-header">
+        <div class="site-header__content">
+            <span class="site-header__kicker">Laurea University of Applied Sciences</span>
+            <h1 class="site-header__title">Bhora – Gallery</h1>
+            <div class="site-header__subtitle">Gallery: photo grid with image filters and styled lists</div>
+        </div>
+    </header>
+
+    <!-- NAV: horizontal navbar built with Flexbox -->
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./gallery.html" class="active">Gallery</a>
+        <a href="./contact.html">Contact</a>
+    </nav>
+
+    <!-- LAYOUT GRID: CSS Grid wrapper – sidebar (aside) + main content -->
+    <div class="layout-grid">
+
+        <!-- SIDEBAR -->
+        <aside>
+            <h3>CSS Flexbox</h3>
+            <p>One-dimensional layout – rows <em>or</em> columns. Used here for the navbar.</p>
+            <h3>CSS Grid</h3>
+            <p>Two-dimensional layout – rows <em>and</em> columns. Used here for the photo gallery.</p>
+            <a href="https://www.w3schools.com/css/css3_flexbox.asp">W3Schools – CSS Flexbox</a>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <section>
+                <h2>Gallery</h2>
+                <p class="intro">The same photo with six different CSS filters, placed in a grid with two rows and three columns. Hover over a photo to zoom in.</p>
+
+                <div class="grid-container">
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Sample Image" class="filter-image">
+                        <p>Grayscale (hover for color)</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Photo of me in sepia tone" class="sepia">
+                        <p>Sepia</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Blurred photo of me" class="blur">
+                        <p>Blur</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Brightened photo of me" class="bright">
+                        <p>Brightness</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Photo of me with shifted colors" class="hue">
+                        <p>Hue rotate</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Photo of me with inverted colors" class="invert">
+                        <p>Invert</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Favorite Foods</h2>
+                <ul class="pseudo-list">
+                    <li>Pizza</li>
+                    <li>Ice Cream</li>
+                    <li>Salad</li>
+                    <li>Pasta</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>My Learning Path</h2>
+                <ol>
+                    <li>HTML Basics</li>
+                    <li>CSS Fundamentals</li>
+                    <li>Advanced CSS</li>
+                    <li>Page Layout Techniques</li>
+                </ol>
+            </section>
+
+        </main>
+    </div><!-- /.layout-grid -->
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Bhora – Laurea University of Applied Sciences</p>
+    </footer>
+
+</body>
+</html>

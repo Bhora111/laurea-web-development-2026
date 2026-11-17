@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WS04 – Home</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- HEADER: site-style header -->
+    <header class="site-header">
+        <div class="site-header__content">
+            <span class="site-header__kicker">Laurea University of Applied Sciences</span>
+            <h1 class="site-header__title">Bhora – Home</h1>
+            <div class="site-header__subtitle">Home: about me, my hobbies and my courses</div>
+        </div>
+    </header>
+
+    <!-- NAV: horizontal navbar built with Flexbox -->
+    <nav>
+        <a href="./index.html" class="active">Home</a>
+        <a href="./gallery.html">Gallery</a>
+        <a href="./contact.html">Contact</a>
+    </nav>
+
+    <!-- LAYOUT GRID: CSS Grid wrapper – sidebar (aside) + main content -->
+    <div class="layout-grid">
+
+        <!-- SIDEBAR -->
+        <aside>
+            <h3>Semantic elements</h3>
+            <ul>
+                <li><code>&lt;header&gt;</code> – site or section header</li>
+                <li><code>&lt;nav&gt;</code> – navigation links</li>
+                <li><code>&lt;main&gt;</code> – primary page content</li>
+                <li><code>&lt;aside&gt;</code> – sidebar / extra content</li>
+                <li><code>&lt;footer&gt;</code> – site or section footer</li>
+            </ul>
+            <a href="https://www.w3schools.com/html/html5_semantic_elements.asp">W3Schools – Semantic Elements</a>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <section>
+                <h2>About Me</h2>
+                <p class="intro">Hello! My name is Bhora. I am twenty years old and I'm currently a student at Laurea University of Applied Sciences.</p>
+                <p>I'm excited to learn how websites are built and to create my own pages.</p>
+                <img src="./images/myphoto.jpeg" alt="A photo of me" width="300">
+
+                <div class="content-box">
+                    <h3>My favorite animal</h3>
+                    <p>My favorite animal is a cat.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>My Hobbies</h2>
+                <ul>
+                    <li>Listening to music</li>
+                    <li>Playing the guitar</li>
+                    <li>Watching movies</li>
+                    <li>Drawing</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>My Courses</h2>
+                <table>
+                    <tr>
+                        <th>Course Name</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>Introduction to HTML</td>
+                        <td>Ongoing</td>
+                    </tr>
+                    <tr>
+                        <td>Programming Basics</td>
+                        <td>Ongoing</td>
+                    </tr>
+                    <tr>
+                        <td>Web Development</td>
+                        <td>Ongoing</td>
+                    </tr>
+                </table>
+
+                <div class="animation-box"></div>
+            </section>
+
+            <section>
+                <h2>My Favorite Website</h2>
+                <p><a href="https://www.laurea.fi">Visit Laurea</a></p>
+
+                <blockquote class="quote">
+                    You can never be overdressed or overeducated ― Oscar Wilde
+                </blockquote>
+            </section>
+
+            <section>
+                <h2>What you will find here</h2>
+                <ol>
+                    <li><a href="gallery.html">Gallery</a> – photo grid and styled lists</li>
+                    <li><a href="contact.html">Contact</a> – contact info and a styled form</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Responsive box</h2>
+                <div class="responsive-box">Resize the window to see the effect</div>
+            </section>
+
+        </main>
+    </div><!-- /.layout-grid -->
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Bhora – Laurea University of Applied Sciences</p>
+    </footer>
+
+</body>
+</html>
