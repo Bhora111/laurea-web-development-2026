@@ -118,12 +118,6 @@ input[type="submit"]:hover {
 
 
 
-/* =====================================================
-   WS04 – Page Layout
-   CSS Grid (page structure) + Flexbox (navbar)
-   The WS03 styles above are kept as they were.
-   ===================================================== */
-
 
 /* ── 1. RESET & BASE ─────────────────────────────── */
 *,
@@ -466,14 +460,6 @@ input[type="email"]:focus {
         flex-direction: column;
     }
 }
-
-
-/* =====================================================
-   WS05 – Responsive Design
-   Flexible layouts, responsive images, media queries
-   and a navbar that collapses into a menu button.
-   The WS03 and WS04 styles above are kept as they were.
-   ===================================================== */
 
 
 /* ── 1. RESPONSIVE LAYOUT (Task 1) ───────────────── */
