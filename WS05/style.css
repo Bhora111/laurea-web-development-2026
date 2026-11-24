@@ -1,0 +1,600 @@
+body {
+    background-color: rgb(206, 255, 236);
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+p {
+    color: rgb(0, 0, 0);
+}
+
+h1 {
+    font-size: 2em;
+}
+.content-box h3 {
+    color: green;
+}
+.content-box {
+    padding: 20px;
+    margin: 10px;
+    background-color: #f2fff1;
+    border: 1px solid #0a100a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+input[type="submit"] {
+    background-color: #4caf50;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+.animation-box {
+    width: 50px;
+    height: 50px;
+    background-color: lightgreen;
+    position: relative;
+    animation: move 2s infinite alternate;
+}
+
+@keyframes move {
+    from {
+        left: 0;
+    }
+    to {
+        left: 100px;
+    }
+}
+
+.pseudo-list li:nth-child(odd) {
+    background-color: rgb(196, 255, 184);
+}
+
+.pseudo-list li:nth-child(even) {
+    background-color: white;
+}
+
+
+.filter-image {
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.filter-image:hover {
+    filter: grayscale(0%);
+}
+
+.quote {
+    position: relative;
+    padding-left: 20px;
+    font-style: italic;
+}
+
+.quote::before {
+    content: '“';
+    font-size: 40px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: lightgray;
+}
+
+
+
+/* =====================================================
+   WS04 – Page Layout
+   CSS Grid (page structure) + Flexbox (navbar)
+   The WS03 styles above are kept as they were.
+   ===================================================== */
+
+
+/* ── 1. RESET & BASE ─────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;              /* the page wrapper below handles the spacing now */
+}
+
+h2 {
+    color: green;           /* moved here from the <style> block in WS03 */
+}
+
+
+/* ── 2. PAGE WRAPPER ─────────────────────────────── */
+/* Centers all top-level blocks to max 1000px */
+header,
+nav,
+.layout-grid,
+footer {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+
+/* ── 3. HEADER ───────────────────────────────────── */
+header {
+    padding-top: 32px;
+    padding-left: 0;        /* header box lines up with the navbar below it */
+    padding-right: 0;
+}
+
+@keyframes slideInDown {
+    from { transform: translateY(-40px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+
+.site-header__content {
+    background: linear-gradient(120deg, rgb(0, 104, 38) 0%, #2e8b57 65%, #4caf50 100%);
+    color: #ffffff;
+    padding: 18px 24px 20px;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    animation: slideInDown 0.8s ease-out forwards;
+}
+
+.site-header__kicker {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(196, 255, 184);
+    margin-bottom: 6px;
+}
+
+.site-header__title {
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.site-header__subtitle {
+    margin-top: 8px;
+    font-size: 0.98rem;
+    color: #f2fff1;
+}
+
+
+/* ── 4. NAV – FLEXBOX ────────────────────────────── */
+/*
+ * display: flex  → puts all the <a> links in a row
+ * gap            → even spacing between links
+ * align-items    → centers them vertically
+ */
+nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    background-color: rgb(0, 104, 38);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 28px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #4caf50;
+}
+
+
+/* ── 5. LAYOUT GRID – CSS GRID ───────────────────── */
+/*
+ * grid-template-columns: 260px 1fr
+ *   → 260px sidebar on the left, the rest for the main content
+ */
+.layout-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+
+/* ── 6. ASIDE (SIDEBAR) ──────────────────────────── */
+aside {
+    background-color: #f2fff1;
+    border: 2px solid rgb(0, 104, 38);
+    border-radius: 10px;
+    padding: 20px 18px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.08);
+    position: sticky;       /* sidebar stays visible when scrolling */
+    top: 16px;
+}
+
+aside h3 {
+    color: rgb(0, 104, 38);
+    margin-top: 0;
+}
+
+aside ul {
+    padding-left: 20px;
+}
+
+aside code {
+    background-color: rgb(196, 255, 184);
+    color: rgb(0, 104, 38);
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+aside a {
+    color: rgb(0, 104, 38);
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+aside a:hover {
+    color: #4caf50;
+}
+
+
+/* ── 7. MAIN CONTENT ─────────────────────────────── */
+main {
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 10px;
+}
+
+main section {
+    margin-bottom: 32px;
+}
+
+/* Pseudo-element: line under every h2 */
+h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: #4caf50;
+    margin-top: 4px;
+    border-radius: 2px;
+}
+
+/* Pseudo-element: big first letter in intro paragraphs */
+.intro::first-letter {
+    font-size: 2em;
+    font-weight: bold;
+    color: rgb(0, 104, 38);
+}
+
+
+/* ── 8. FOOTER ───────────────────────────────────── */
+footer {
+    background-color: rgb(0, 104, 38);
+    text-align: center;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    border-radius: 8px 8px 0 0;
+}
+
+footer p {
+    margin: 0;
+    color: #f2fff1;
+}
+
+
+/* ── 9. LISTS & IMAGES ───────────────────────────── */
+/* Pseudo-classes on list items */
+.pseudo-list li:first-child {
+    font-weight: bold;
+}
+
+.pseudo-list li:last-child {
+    font-style: italic;
+}
+
+ol li:nth-child(odd) {
+    background-color: rgb(196, 255, 184);
+}
+
+.quote::after {
+    content: '”';
+    color: lightgray;
+}
+
+img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+
+/* ── 10. GALLERY – GRID, 2 rows x 3 columns ──────── */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.grid-item {
+    background-color: rgb(196, 255, 184);
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.grid-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Hover transition on gallery images */
+.grid-item img:hover {
+    transform: scale(1.05);
+}
+
+.sepia  { filter: sepia(100%); }
+.blur   { filter: blur(2px); }
+.bright { filter: brightness(140%); }
+.hue    { filter: hue-rotate(90deg); }
+.invert { filter: invert(100%); }
+
+
+/* ── 11. CONTACT BOXES – FLEXBOX ─────────────────── */
+.flex-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.box {
+    flex: 1;
+    background-color: #f2fff1;
+    border: 1px solid #0a100a;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+
+/* ── 12. FORM – focus and hover states ───────────── */
+form {
+    max-width: 400px;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover {
+    border-color: #4caf50;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    outline: none;
+    border: 2px solid rgb(0, 104, 38);
+    box-shadow: 0 0 6px rgba(0, 104, 38, 0.5);
+}
+
+
+/* ── 13. MEDIA QUERIES ───────────────────────────── */
+.responsive-box {
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Narrow screens: sidebar above the content, smaller gallery */
+@media (max-width: 600px) {
+    .responsive-box {
+        background-color: lightcoral;
+    }
+
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        position: static;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .flex-container {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 601px) {
+    .responsive-box {
+        background-color: lightgreen;
+    }
+}
+
+/* Very narrow screens: navbar links on top of each other */
+@media (max-width: 400px) {
+    nav {
+        flex-direction: column;
+    }
+}
+
+
+/* =====================================================
+   WS05 – Responsive Design
+   Flexible layouts, responsive images, media queries
+   and a navbar that collapses into a menu button.
+   The WS03 and WS04 styles above are kept as they were.
+   ===================================================== */
+
+
+/* ── 1. RESPONSIVE LAYOUT (Task 1) ───────────────── */
+/*
+ * flex-wrap: wrap → columns are allowed to move onto a new row
+ * flex: 1         → both columns share the space equally
+ */
+.responsive-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.column {
+    flex: 1;
+    padding: 10px;
+}
+
+/* Line the columns up neatly with the rest of the page */
+.responsive-container {
+    align-items: flex-start;          /* columns start at the same height */
+    margin-left: -10px;               /* cancels the column padding on the edges */
+    margin-right: -10px;
+}
+
+.column > :first-child,
+.column h2 {
+    margin-top: 0;                    /* first thing in a column starts at the very top */
+}
+
+.column .content-box {
+    margin: 0;                        /* box fills its column, no extra gap */
+}
+
+
+/* ── 2. RESPONSIVE IMAGE (Task 2) ────────────────── */
+/* The image is never wider than its container, and keeps its shape */
+.responsive-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+
+/* ── 3. MEDIA QUERY BOX (Task 3) ─────────────────── */
+.media-query-box {
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+/* ── 4. RESPONSIVE NAVIGATION BAR (Task 4) ───────── */
+/* Large screens: links in a row, menu button hidden */
+.responsive-nav .nav-list {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.responsive-nav .menu-toggle {
+    display: none;
+    background-color: #4caf50;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.responsive-nav .menu-toggle:hover {
+    background-color: #45a049;
+}
+
+
+/* ── 5. MEDIA QUERIES ────────────────────────────── */
+/* Small screens (600px and below) */
+@media (max-width: 600px) {
+    /* Task 1: one column */
+    .column {
+        flex: 100%;
+    }
+
+    /* Task 3: background color for small screens */
+    .media-query-box {
+        background-color: lightcoral;
+    }
+
+    /* Task 4: hide the links and show the menu button */
+    .responsive-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .responsive-nav .nav-list {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .responsive-nav .menu-toggle {
+        display: block;
+    }
+
+    /* script.js adds the class "open" when the button is clicked */
+    .responsive-nav .nav-list.open {
+        display: flex;
+    }
+}
+
+/* Large screens (601px and up) */
+@media (min-width: 601px) {
+    /* Task 3: background color for large screens */
+    .media-query-box {
+        background-color: lightgreen;
+    }
+}

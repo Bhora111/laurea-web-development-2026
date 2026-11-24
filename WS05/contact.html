@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WS05 – Contact</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER: site-style header -->
+    <header class="site-header">
+        <div class="site-header__content">
+            <span class="site-header__kicker">Laurea University of Applied Sciences</span>
+            <h1 class="site-header__title">Bhora – Contact</h1>
+            <div class="site-header__subtitle">Contact: contact info and a form that fit any screen</div>
+        </div>
+    </header>
+
+    <!-- NAV: responsive navbar – links in a row on large screens, menu button on small screens -->
+    <nav class="responsive-nav">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">☰ Menu</button>
+        <ul class="nav-list" id="nav-list">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./gallery.html">Gallery</a></li>
+            <li><a href="./contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- LAYOUT GRID: CSS Grid wrapper – sidebar (aside) + main content -->
+    <div class="layout-grid">
+
+        <!-- SIDEBAR -->
+        <aside>
+            <h3>CSS Grid</h3>
+            <p>Two-dimensional layout – rows <em>and</em> columns. Used here for the sidebar + main layout.</p>
+            <h3>Media queries</h3>
+            <p>Change the layout based on screen width. On a narrow screen this sidebar moves above the content and the navigation turns into a ☰ Menu button.</p>
+            <a href="https://www.w3schools.com/css/css_grid.asp">W3Schools – CSS Grid</a>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <section>
+                <h2>Contact Information</h2>
+                <div class="flex-container">
+                    <div class="box">
+                        <h3>School</h3>
+                        <p>Laurea University of Applied Sciences</p>
+                    </div>
+                    <div class="box">
+                        <h3>Studying</h3>
+                        <p>Web development</p>
+                    </div>
+                    <div class="box">
+                        <h3>Reach me</h3>
+                        <p>Use the form below</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Contact Form</h2>
+                <form>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <input type="submit" value="Submit">
+                </form>
+            </section>
+
+        </main>
+    </div><!-- /.layout-grid -->
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Bhora – Laurea University of Applied Sciences</p>
+    </footer>
+
+</body>
+</html>
