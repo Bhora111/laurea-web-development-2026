@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WS05 – Gallery</title>
+
+    <!-- Bootstrap CSS (loaded BEFORE style.css so my own styles still win) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER: "postcard" header (green frame around a light box, everything centered) -->
+    <header class="postcard">
+        <div class="postcard__inner">
+            <span class="postcard__kicker">Laurea University of Applied Sciences</span>
+            <h1 class="postcard__title">Bhora</h1>
+        </div>
+    </header>
+
+    <!-- WORKSHOP 6 – TASK 1: Bootstrap navbar as a centered pill bar under the postcard
+         navbar-dark = white text and toggler icon on the dark green bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark pill-nav">
+        <div class="container-fluid">
+            <!-- d-lg-none: the brand only shows on small screens -->
+            <a class="navbar-brand d-lg-none" href="./index.html">Bhora</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="./gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LAYOUT GRID: CSS Grid wrapper – sidebar (aside) + main content -->
+    <div class="layout-grid">
+
+        <!-- SIDEBAR -->
+        <aside>
+            <h3>CSS Flexbox</h3>
+            <p>One-dimensional layout – rows <em>or</em> columns. Used here for the navbar.</p>
+            <h3>CSS Grid</h3>
+            <p>Two-dimensional layout – rows <em>and</em> columns. Used here for the photo gallery.</p>
+            <a href="https://www.w3schools.com/css/css3_flexbox.asp">W3Schools – CSS Flexbox</a>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <section>
+                <h2>Gallery</h2>
+                <p class="intro">The same photo with six different CSS filters, placed in a grid with two rows and three columns. Hover over a photo to zoom in.</p>
+
+                <div class="grid-container">
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Sample Image" class="filter-image">
+                        <p>Grayscale (hover for color)</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Photo of me in sepia tone" class="sepia">
+                        <p>Sepia</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Blurred photo of me" class="blur">
+                        <p>Blur</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Brightened photo of me" class="bright">
+                        <p>Brightness</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Photo of me with shifted colors" class="hue">
+                        <p>Hue rotate</p>
+                    </div>
+                    <div class="grid-item">
+                        <img src="./images/myphoto.jpeg" alt="Photo of me with inverted colors" class="invert">
+                        <p>Invert</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Responsive layout: the two lists side by side, or on top of each other on small screens -->
+            <div class="responsive-container">
+                <section class="column">
+                    <h2>Favorite Foods</h2>
+                    <ul class="pseudo-list">
+                        <li>Pizza</li>
+                        <li>Ice Cream</li>
+                        <li>Salad</li>
+                        <li>Pasta</li>
+                    </ul>
+                </section>
+
+                <section class="column">
+                    <h2>My Learning Path</h2>
+                    <ol>
+                        <li>HTML Basics</li>
+                        <li>CSS Fundamentals</li>
+                        <li>Advanced CSS</li>
+                        <li>Page Layout Techniques</li>
+                        <li>Responsive Design</li>
+                    </ol>
+                </section>
+            </div>
+
+        </main>
+    </div><!-- /.layout-grid -->
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Bhora – Laurea University of Applied Sciences</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript (needed for the navbar toggler) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
